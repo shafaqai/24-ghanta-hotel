@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14243b">
+<title>24 Ghanta Hotel | Management System</title>
+<style>
+:root{--navy:#14243b;--navy2:#203b5b;--gold:#d6a84f;--orange:#ef8d35;--bg:#f3f5f8;--white:#fff;--ink:#1e2938;--muted:#748094;--line:#e7ebf0;--green:#18845c;--red:#c64d4d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Arabic",sans-serif}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:16px 15px 13px;position:sticky;top:0;z-index:9;box-shadow:0 4px 18px #10243b26}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,var(--gold),var(--orange));display:grid;place-items:center;color:#18263b;font-size:22px;font-weight:900}.brand b{font-size:18px;display:block}.brand small{color:#d6dfeb;font-size:11px}.demo{font-size:10px;border:1px solid #ffffff50;padding:7px 9px;border-radius:30px;color:#ffe4ae}
+nav{display:flex;gap:7px;padding:10px 10px 8px;background:#fff;overflow:auto;position:sticky;top:70px;z-index:8;border-bottom:1px solid var(--line)}
+nav button{white-space:nowrap;border:0;background:#f0f3f7;color:#4c5b70;border-radius:10px;padding:10px 13px;font-weight:700;font-size:13px}
+nav button.active{background:var(--navy);color:#fff}
+main{max-width:1050px;margin:auto;padding:16px 12px 45px}.page{display:none}.page.active{display:block}
+h2{font-size:19px;color:var(--navy);margin:5px 0 14px}h3{font-size:15px;margin:0 0 12px;color:var(--navy)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat,.panel{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:14px;box-shadow:0 4px 14px #1b355008}
+.stat small{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:23px;color:var(--navy);margin:5px 0}.stat em{font-style:normal;font-size:11px;color:var(--green)}
+.layout{display:grid;gap:12px;margin-top:13px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.muted{color:var(--muted);font-size:12px}
+button,.btn{border:0;border-radius:10px;padding:11px 14px;background:var(--navy);color:white;font-size:13px;font-weight:700;cursor:pointer}.gold{background:var(--gold);color:#1d2b3e}.green{background:var(--green)}.red{background:var(--red)}.light{background:#edf1f5;color:#34445a}.smallbtn{padding:7px 10px;font-size:12px}
+label{display:block;font-size:12px;color:#59677a;margin:10px 0 5px}input,select{width:100%;padding:11px;border:1px solid #dce3eb;border-radius:10px;background:#fff;font:inherit;font-size:14px;min-width:0;color:var(--ink)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:9px}.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.menuitem,.listitem{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 0;border-bottom:1px solid #edf0f4}.menuitem:last-child,.listitem:last-child{border:0}.menuitem b{font-size:14px}.money{font-weight:800;color:var(--navy);white-space:nowrap}
+.tag{font-size:11px;padding:5px 8px;border-radius:20px;background:#e9f5ef;color:var(--green)}.tag.warn{background:#fff3df;color:#9b6b16}.tag.low{background:#fdeaea;color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:right;padding:9px 5px;border-bottom:1px solid #edf0f4;vertical-align:middle}th{color:var(--muted);font-weight:600}
+.total{font-size:23px;font-weight:900;color:var(--navy)}.empty{text-align:center;color:var(--muted);padding:22px 5px}
+.notice{background:#fff7e8;border:1px solid #f4dfb8;border-radius:12px;padding:11px;font-size:12px;color:#75551d;margin-bottom:12px}
+.receipt{border:1px dashed #cbd3de;border-radius:12px;padding:13px;margin-top:12px;background:#fff}
+footer{text-align:center;color:#8994a3;font-size:11px;padding:20px}
+@media(min-width:680px){.cards{grid-template-columns:repeat(4,1fr)}.layout.two{grid-template-columns:1.1fr .9fr}.form{grid-template-columns:repeat(3,1fr)}main{padding:22px}}
+@media print{header,nav,.no-print,footer{display:none!important}body{background:#fff}.page{display:none!important}#billing{display:block!important}.receipt{border:0}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><div class="logo">24</div><div><b>24 Ghanta Hotel</b><small>ہوٹل مینجمنٹ سسٹم</small></div></div><div class="demo">ڈیمو ورژن</div></div></header>
+<nav id="nav">
+<button class="active" data-page="home">ڈیش بورڈ</button><button data-page="billing">بلنگ / POS</button><button data-page="orders">آرڈرز</button><button data-page="stock">اسٹاک</button><button data-page="staff">اسٹاف شفٹ</button><button data-page="reports">رپورٹس</button>
+</nav>
+<main>
+<section id="home" class="page active">
+<h2>خوش آمدید! آج کے کاروبار کا خلاصہ</h2>
+<div class="cards">
+<div class="stat"><small>آج کی سیل</small><strong id="todaySales">Rs 0</strong><em>آج کے بلوں سے</em></div>
+<div class="stat"><small>آج کے آرڈرز</small><strong id="todayOrders">0</strong><em>تمام آرڈرز</em></div>
+<div class="stat"><small>موجودہ اسٹاک آئٹمز</small><strong id="stockCount">0</strong><em>اسٹاک لسٹ</em></div>
+<div class="stat"><small>آن ڈیوٹی اسٹاف</small><strong id="onDuty">0</strong><em>فعال شفٹس</em></div>
+</div>
+<div class="layout two">
+<div class="panel"><div class="row"><h3>فوری کام</h3><span class="tag">Quick Actions</span></div><div class="actions"><button onclick="showPage('billing')">نیا بل بنائیں</button><button class="gold" onclick="showPage('orders')">نیا آرڈر</button><button class="light" onclick="showPage('stock')">اسٹاک دیکھیں</button></div></div>
+<div class="panel"><h3>حالیہ سرگرمیاں</h3><div id="recent" class="muted">ابھی کوئی سرگرمی موجود نہیں۔</div></div>
+</div>
+<div class="notice" style="margin-top:13px">یہ ابتدائی ڈیمو ہے۔ نمونہ ڈیٹا اسی براؤزر میں محفوظ ہوتا ہے؛ حقیقی ہوٹل کے متعدد موبائل/کاؤنٹرز کے لیے مرکزی ڈیٹابیس اور بیک اپ درکار ہوگا۔</div>
+</section>
+
+<section id="billing" class="page">
+<h2>بلنگ / POS سسٹم</h2>
+<div class="layout two">
+<div class="panel"><h3>آئٹمز منتخب کریں</h3><div id="menuItems"></div></div>
+<div class="panel"><h3>نیا بل</h3>
+<label>کسٹمر / ٹیبل نمبر</label><input id="customer" placeholder="مثلاً ٹیبل 3 یا واک اِن کسٹمر">
+<div id="cart"><div class="empty">ابھی بل میں کوئی آئٹم شامل نہیں۔</div></div>
+<div class="row" style="margin-top:12px"><b>کل رقم</b><span class="total" id="cartTotal">Rs 0</span></div>
+<div class="actions no-print"><button class="green" onclick="completeBill()">بل مکمل کریں</button><button class="light" onclick="clearCart()">خالی کریں</button></div>
+<div id="receipt"></div>
+</div></div>
+</section>
+
+<section id="orders" class="page">
+<h2>کچن آرڈر مینجمنٹ</h2>
+<div class="panel">
+<div class="form"><div><label>ٹیبل / کسٹمر</label><input id="orderCustomer" placeholder="ٹیبل 2"></div><div><label>آئٹم</label><select id="orderItem"></select></div><div><label>تعداد</label><input id="orderQty" type="number" min="1" value="1"></div></div>
+<div class="actions"><button onclick="addOrder()">آرڈر کچن کو بھیجیں</button></div>
+</div>
+<div class="panel" style="margin-top:12px"><h3>آرڈر لسٹ</h3><div id="orderList"></div></div>
+</section>
+
+<section id="stock" class="page">
+<h2>اسٹاک مینجمنٹ</h2>
+<div class="panel"><h3>نیا اسٹاک آئٹم / مقدار اپ ڈیٹ</h3>
+<div class="form"><div><label>آئٹم کا نام</label><input id="stockName" placeholder="مثلاً دودھ"></div><div><label>موجودہ مقدار</label><input id="stockQty" type="number" min="0" placeholder="مثلاً 20"></div><div><label>یونٹ</label><select id="stockUnit"><option>کلو</option><option>لیٹر</option><option>عدد</option><option>پیکٹ</option><option>ڈبہ</option></select></div></div>
+<div class="actions"><button onclick="saveStock()">اسٹاک محفوظ کریں</button></div></div>
+<div class="panel" style="margin-top:12px"><h3>موجودہ اسٹاک</h3><div id="stockList"></div></div>
+</section>
+
+<section id="staff" class="page">
+<h2>اسٹاف اور شفٹ مینجمنٹ</h2>
+<div class="panel"><h3>اسٹاف شامل کریں</h3><div class="form"><div><label>ملازم کا نام</label><input id="staffName" placeholder="نام"></div><div><label>ذمہ داری</label><input id="staffRole" placeholder="مثلاً ویٹر"></div><div><label>شفٹ</label><select id="staffShift"><option>صبح</option><option>شام</option><option>رات</option></select></div></div><div class="actions"><button onclick="saveStaff()">اسٹاف شامل کریں</button></div></div>
+<div class="panel" style="margin-top:12px"><h3>حاضری / شفٹ</h3><div id="staffList"></div></div>
+</section>
+
+<section id="reports" class="page">
+<h2>سیل اور کاروباری رپورٹس</h2>
+<div class="cards"><div class="stat"><small>کل سیل</small><strong id="allSales">Rs 0</strong></div><div class="stat"><small>کل بل</small><strong id="allBills">0</strong></div><div class="stat"><small>کل آرڈرز</small><strong id="allOrders">0</strong></div><div class="stat"><small>آج کے بل</small><strong id="billToday">0</strong></div></div>
+<div class="panel" style="margin-top:13px"><div class="row"><h3>بلوں کی تفصیل</h3><button class="light smallbtn no-print" onclick="exportData()">ڈیٹا ایکسپورٹ</button></div><div id="billHistory"></div></div>
+<div class="actions no-print"><button class="red" onclick="resetDemo()">ڈیمو ڈیٹا ری سیٹ کریں</button></div>
+</section>
+</main>
+<footer>24 Ghanta Hotel Management System · Powered by Style Evolution</footer>
+<script>
+const $=id=>document.getElementById(id), money=n=>'Rs '+Number(n||0).toLocaleString('en-PK');
+const today=()=>new Date().toLocaleDateString('en-CA');
+const defaults={menu:[{name:'چائے',price:80},{name:'دودھ پتی',price:120},{name:'سادہ پراٹھا',price:100},{name:'آلو پراٹھا',price:180},{name:'انڈا پراٹھا',price:200},{name:'آملیٹ',price:150},{name:'بوتل',price:100}],stock:[{name:'دودھ',qty:10,unit:'لیٹر'},{name:'چینی',qty:8,unit:'کلو'},{name:'آٹا',qty:20,unit:'کلو'},{name:'انڈے',qty:60,unit:'عدد'}],staff:[],orders:[],bills:[]};
+let db;try{db=JSON.parse(localStorage.getItem('ghantaHotelData'))||structuredClone(defaults)}catch(e){db=JSON.parse(JSON.stringify(defaults))}
+let cart=[];
+function save(){localStorage.setItem('ghantaHotelData',JSON.stringify(db));render()}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='billing')renderMenu();window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function renderMenu(){$('menuItems').innerHTML=db.menu.map((m,i)=>`<div class="menuitem"><div><b>${m.name}</b><div class="muted">${money(m.price)}</div></div><button class="smallbtn" onclick="addCart(${i})">شامل کریں +</button></div>`).join('');$('orderItem').innerHTML=db.menu.map((m,i)=>`<option value="${i}">${m.name} — ${money(m.price)}</option>`).join('')}
+function addCart(i){let m=db.menu[i],x=cart.find(x=>x.name===m.name);if(x)x.qty++;else cart.push({...m,qty:1});renderCart()}
+function renderCart(){$('cart').innerHTML=cart.length?cart.map((x,i)=>`<div class="menuitem"><div><b>${x.name}</b><div class="muted">${money(x.price)} × ${x.qty}</div></div><div class="row"><b>${money(x.price*x.qty)}</b><button class="red smallbtn" onclick="removeCart(${i})">×</button></div></div>`).join(''):'<div class="empty">ابھی بل میں کوئی آئٹم شامل نہیں۔</div>';$('cartTotal').textContent=money(cart.reduce((s,x)=>s+x.price*x.qty,0))}
+function removeCart(i){cart.splice(i,1);renderCart()}function clearCart(){cart=[];renderCart();$('receipt').innerHTML=''}
+function completeBill(){if(!cart.length){alert('پہلے بل میں آئٹمز شامل کریں۔');return}let bill={id:Date.now(),date:today(),time:new Date().toLocaleTimeString(),customer:$('customer').value||'Walk-in',items:cart.map(x=>({...x})),total:cart.reduce((s,x)=>s+x.price*x.qty,0)};db.bills.unshift(bill);$('receipt').innerHTML=`<div class="receipt"><div style="text-align:center"><b>24 Ghanta Hotel</b><div class="muted">کسٹمر رسید</div></div><hr>${bill.items.map(x=>`<div class="row"><span>${x.name} × ${x.qty}</span><b>${money(x.price*x.qty)}</b></div>`).join('')}<hr><div class="row"><b>کل رقم</b><strong>${money(bill.total)}</strong></div><div class="muted">بل نمبر: ${bill.id.toString().slice(-6)} · ${bill.time}</div><button class="light no-print" style="margin-top:10px" onclick="window.print()">رسید پرنٹ کریں</button></div>`;cart=[];$('customer').value='';save();renderCart()}
+function addOrder(){let i=+$('orderItem').value,m=db.menu[i],qty=Math.max(1,+$('orderQty').value||1);db.orders.unshift({id:Date.now(),customer:$('orderCustomer').value||'کاؤنٹر',name:m.name,qty,status:'تیاری میں',date:today()});$('orderCustomer').value='';$('orderQty').value=1;save()}
+function updateOrder(id,status){let o=db.orders.find(x=>x.id===id);if(o)o.status=status;save()}
+function renderOrders(){$('orderList').innerHTML=db.orders.length?db.orders.map(o=>`<div class="listitem"><div><b>${o.name} × ${o.qty}</b><div class="muted">${o.customer} · ${o.date}</div></div><div><span class="tag ${o.status==='مکمل'?'':'warn'}">${o.status}</span><div class="actions"><button class="smallbtn green" onclick="updateOrder(${o.id},'مکمل')">مکمل</button><button class="smallbtn light" onclick="updateOrder(${o.id},'تیاری میں')">زیرِ تیاری</button></div></div></div>`).join(''):'<div class="empty">ابھی کوئی آرڈر نہیں۔</div>'}
+function saveStock(){let name=$('stockName').value.trim(),qty=Number($('stockQty').value),unit=$('stockUnit').value;if(!name||$('stockQty').value===''){alert('نام اور مقدار درج کریں۔');return}let old=db.stock.find(x=>x.name.toLowerCase()===name.toLowerCase());if(old){old.qty=qty;old.unit=unit}else db.stock.push({name,qty,unit});$('stockName').value='';$('stockQty').value='';save()}
+function changeStock(i,delta){db.stock[i].qty=Math.max(0,db.stock[i].qty+delta);save()}
+function renderStock(){$('stockList').innerHTML=db.stock.length?db.stock.map((s,i)=>`<div class="listitem"><div><b>${s.name}</b><div class="muted">مقدار: ${s.qty} ${s.unit}</div></div><div><span class="tag ${s.qty<=3?'low':s.qty<=6?'warn':''}">${s.qty<=3?'کم اسٹاک':s.qty<=6?'جلد منگوائیں':'موجود'}</span><div class="actions"><button class="smallbtn light" onclick="changeStock(${i},1)">+1</button><button class="smallbtn light" onclick="changeStock(${i},-1)">−1</button></div></div></div>`).join(''):'<div class="empty">اسٹاک موجود نہیں۔</div>'}
+function saveStaff(){let name=$('staffName').value.trim(),role=$('staffRole').value.trim(),shift=$('staffShift').value;if(!name){alert('ملازم کا نام درج کریں۔');return}db.staff.push({id:Date.now(),name,role:role||'اسٹاف',shift,on:false});$('staffName').value='';$('staffRole').value='';save()}
+function toggleStaff(id){let s=db.staff.find(x=>x.id===id);s.on=!s.on;save()}
+function removeStaff(id){db.staff=db.staff.filter(x=>x.id!==id);save()}
+function renderStaff(){$('staffList').innerHTML=db.staff.length?db.staff.map(s=>`<div class="listitem"><div><b>${s.name}</b><div class="muted">${s.role} · ${s.shift} شفٹ</div></div><div><span class="tag ${s.on?'':'warn'}">${s.on?'ڈیوٹی پر':'آف ڈیوٹی'}</span><div class="actions"><button class="smallbtn ${s.on?'red':'green'}" onclick="toggleStaff(${s.id})">${s.on?'چُھٹی':'حاضری'}</button><button class="smallbtn light" onclick="removeStaff(${s.id})">حذف</button></div></div></div>`).join(''):'<div class="empty">ابھی اسٹاف شامل نہیں کیا گیا۔</div>'}
+function renderReports(){let total=db.bills.reduce((s,b)=>s+b.total,0),tod=db.bills.filter(b=>b.date===today());$('allSales').textContent=money(total);$('allBills').textContent=db.bills.length;$('allOrders').textContent=db.orders.length;$('billToday').textContent=tod.length;$('billHistory').innerHTML=db.bills.length?`<table><thead><tr><th>بل</th><th>کسٹمر</th><th>تاریخ</th><th>رقم</th></tr></thead><tbody>${db.bills.map(b=>`<tr><td>${b.id.toString().slice(-6)}</td><td>${b.customer}</td><td>${b.date}</td><td>${money(b.total)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">ابھی کوئی بل ریکارڈ نہیں۔</div>'}
+function render(){renderMenu();renderOrders();renderStock();renderStaff();renderReports();let tod=db.bills.filter(b=>b.date===today());$('todaySales').textContent=money(tod.reduce((s,b)=>s+b.total,0));$('todayOrders').textContent=db.orders.filter(o=>o.date===today()).length;$('stockCount').textContent=db.stock.length;$('onDuty').textContent=db.staff.filter(s=>s.on).length;$('recent').innerHTML=db.bills.slice(0,3).map(b=>`<div class="listitem"><span>بل · ${b.customer}</span><b>${money(b.total)}</b></div>`).join('')||'ابھی کوئی سرگرمی موجود نہیں۔';renderCart()}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='24-ghanta-hotel-data.json';a.click();URL.revokeObjectURL(a.href)}
+function resetDemo(){if(confirm('کیا آپ ڈیمو کا تمام ڈیٹا ختم کرنا چاہتے ہیں؟')){db=JSON.parse(JSON.stringify(defaults));save();clearCart()}}
+render();
+</script>
+</body></html>
